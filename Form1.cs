@@ -2,10 +2,47 @@ namespace BurgerKiosk
 {
     public partial class Form1 : Form
     {
+        private CheckBox[] _checkBoxes;
+
         public Form1()
         {
             InitializeComponent();
             lblPrice.Text = "총 합계 : 0원";
+
+            // 과제3: Enter키로 주문하기 버튼 실행
+            this.AcceptButton = btnOrder;
+
+            // 과제3: CheckBox 방향키 이동 설정
+            _checkBoxes = new[] { chkPotato, chkCola, chkCheese, chkSauce };
+            foreach (var chk in _checkBoxes)
+            {
+                chk.PreviewKeyDown += Chk_PreviewKeyDown;
+                chk.KeyDown += Chk_KeyDown;
+            }
+
+            // 과제3: 시작 포커스를 첫 번째 메뉴(햄버거)로 설정 (체크 없이)
+            this.Shown += (_, _) =>
+            {
+                rdoHam.Select();
+                rdoHam.Checked = false;
+            };
+        }
+
+        // 방향키를 InputKey로 인식하게 해서 KeyDown에서 처리 가능하게 함
+        private void Chk_PreviewKeyDown(object sender, PreviewKeyDownEventArgs e)
+        {
+            if (e.KeyCode == Keys.Up || e.KeyCode == Keys.Down)
+                e.IsInputKey = true;
+        }
+
+        // 방향키로 CheckBox 간 포커스 이동
+        private void Chk_KeyDown(object sender, KeyEventArgs e)
+        {
+            int idx = Array.IndexOf(_checkBoxes, (CheckBox)sender);
+            if (e.KeyCode == Keys.Down && idx < _checkBoxes.Length - 1)
+                _checkBoxes[idx + 1].Focus();
+            else if (e.KeyCode == Keys.Up && idx > 0)
+                _checkBoxes[idx - 1].Focus();
         }
 
         private void label1_Click(object sender, EventArgs e)
