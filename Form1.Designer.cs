@@ -65,7 +65,7 @@
             lblTitle.Location = new Point(49, 42);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(529, 67);
-            lblTitle.TabIndex = 0;
+            lblTitle.TabIndex = 99;
             lblTitle.Text = "버거 주문 키오스크\r\n";
             lblTitle.Click += label1_Click;
             // 
@@ -77,7 +77,7 @@
             btnOrder.Location = new Point(960, 610);
             btnOrder.Name = "btnOrder";
             btnOrder.Size = new Size(212, 84);
-            btnOrder.TabIndex = 1;
+            btnOrder.TabIndex = 2;
             btnOrder.Text = "주문하기";
             btnOrder.UseVisualStyleBackColor = false;
             btnOrder.Click += btnOrder_Click;
@@ -90,7 +90,7 @@
             btnReset.Location = new Point(1195, 610);
             btnReset.Name = "btnReset";
             btnReset.Size = new Size(212, 84);
-            btnReset.TabIndex = 2;
+            btnReset.TabIndex = 3;
             btnReset.Text = "초기화";
             btnReset.UseVisualStyleBackColor = false;
             btnReset.Click += btnReset_Click;
@@ -108,7 +108,7 @@
             gboMenuSelection.Location = new Point(49, 142);
             gboMenuSelection.Name = "gboMenuSelection";
             gboMenuSelection.Size = new Size(537, 579);
-            gboMenuSelection.TabIndex = 6;
+            gboMenuSelection.TabIndex = 0;
             gboMenuSelection.TabStop = false;
             gboMenuSelection.Text = "메뉴선택";
             gboMenuSelection.Enter += groupBox1_Enter;
@@ -199,7 +199,7 @@
             gboAddOption.Location = new Point(613, 142);
             gboAddOption.Name = "gboAddOption";
             gboAddOption.Size = new Size(268, 579);
-            gboAddOption.TabIndex = 7;
+            gboAddOption.TabIndex = 1;
             gboAddOption.TabStop = false;
             gboAddOption.Text = "추가 옵션";
             // 
@@ -260,7 +260,7 @@
             gboOrder.Location = new Point(951, 142);
             gboOrder.Name = "gboOrder";
             gboOrder.Size = new Size(456, 461);
-            gboOrder.TabIndex = 8;
+            gboOrder.TabIndex = 4;
             gboOrder.TabStop = false;
             gboOrder.Text = "주문 내역";
             // 
@@ -285,6 +285,7 @@
             lstOrder.Name = "lstOrder";
             lstOrder.Size = new Size(393, 242);
             lstOrder.TabIndex = 0;
+            lstOrder.TabStop = false;
             lstOrder.SelectedIndexChanged += lboOrderList_SelectedIndexChanged;
             // 
             // Form1
